@@ -1423,6 +1423,18 @@ button {
   color: #ffbf00;
 }
 
+.timeline-card__logo--sfu {
+  padding: 0 5px;
+}
+
+.timeline-card__logo--ubc {
+  color: #002145;
+}
+
+[data-theme="dark"] .timeline-card__logo--ubc {
+  color: #f1f5f9;
+}
+
 .timeline-card__org {
   font-size: 1.2rem;
   font-weight: 800;
