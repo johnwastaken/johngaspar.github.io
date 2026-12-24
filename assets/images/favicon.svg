@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="John Gaspar monogram">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141e33"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8BB10" stop-opacity="0.8"/>
+      <stop offset="55%" stop-color="#60a5fa" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F8BB10" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="24%" r="72%">
+      <stop offset="0%" stop-color="#F8BB10" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F8BB10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#border)" stroke-width="2"/>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#glow)"/>
+
+  <!-- J (crisp light slate) -->
+  <path d="M25.5 18.5 V37.5 C25.5 42.8 22.2 46 17.8 46 C14.8 46 12.6 44.5 11.5 42.3"
+        fill="none" stroke="#f3f6fc" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- G (signature warm gold) -->
+  <path d="M50.6 22.8 C48.7 19.8 45.8 18 42.4 18 C36.8 18 33.4 23.8 33.4 32 C33.4 40.2 36.8 46 42.6 46 C47.5 46 51.8 43.4 51.8 39.2 V33 H43.8"
+        fill="none" stroke="#F8BB10" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

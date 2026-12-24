@@ -1535,6 +1535,13 @@ button {
   color: var(--text-muted);
 }
 
+.pub-metrics-bar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .pub-live-pill {
   display: inline-flex;
   align-items: center;
@@ -1547,6 +1554,28 @@ button {
   font-size: 0.69rem;
   font-weight: 600;
   color: var(--text-muted);
+}
+
+.pub-scholar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.pub-scholar-link:hover {
+  color: var(--accent-text);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
 }
 
 .pub-live-dot {
