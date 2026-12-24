@@ -626,31 +626,198 @@
 
   renderPixelGen('all');
 
-  /* ---------- 6. Publications Filter & Manuscript Preview Modal ---------- */
+  /* ---------- 6. Publications Filter, Sort, Live Citations & Preview Modal ---------- */
+  const pubGrid = document.getElementById('pub-grid');
   const pubFilterBtns = Array.from(document.querySelectorAll('[data-pub-filter]'));
+  const pubSortBtns = Array.from(document.querySelectorAll('[data-pub-sort]'));
   const pubCards = Array.from(document.querySelectorAll('.pub-card[data-topic]'));
   const pubCountEl = document.getElementById('pub-count');
+  const pubTotalEl = document.getElementById('pub-total-citations');
+  const pubHIndexEl = document.getElementById('pub-h-index');
+  const pubPapersEl = document.getElementById('pub-total-papers');
+  const pubStatusEl = document.getElementById('pub-citation-status');
+  const heroCitationsEl = document.getElementById('hero-citations-total');
+
+  let activePubFilter = 'all';
+  let activePubSort = 'year';
+
+  function formatCiteBadge(badge, count) {
+    const numEl = badge.querySelector('.js-cite-count');
+    if (numEl) {
+      numEl.textContent = count.toLocaleString();
+    }
+    const label = count === 1 ? 'citation' : 'citations';
+    badge.innerHTML = `<span class="js-cite-count">${count.toLocaleString()}</span> ${label}`;
+  }
+
+  function updateCitationStats() {
+    const counts = pubCards
+      .map((card) => parseInt(card.getAttribute('data-citations') || '0', 10) || 0)
+      .sort((a, b) => b - a);
+    const total = counts.reduce((sum, c) => sum + c, 0);
+    const top = counts[0] || 0;
+    let h = 0;
+    for (let i = 0; i < counts.length; i++) {
+      if (counts[i] >= i + 1) h = i + 1;
+    }
+
+    if (pubTotalEl) pubTotalEl.textContent = total.toLocaleString();
+    if (pubHIndexEl) pubHIndexEl.textContent = String(h);
+    if (pubPapersEl) pubPapersEl.textContent = String(pubCards.length);
+    if (heroCitationsEl) heroCitationsEl.textContent = total.toLocaleString();
+  }
+
+  function applyPubFilterAndSort() {
+    let visible = 0;
+    const sorted = [...pubCards].sort((a, b) => {
+      if (activePubSort === 'citations') {
+        const ca = parseInt(a.getAttribute('data-citations') || '0', 10) || 0;
+        const cb = parseInt(b.getAttribute('data-citations') || '0', 10) || 0;
+        if (cb !== ca) return cb - ca;
+      }
+      const oa = parseInt(a.getAttribute('data-order') || '0', 10) || 0;
+      const ob = parseInt(b.getAttribute('data-order') || '0', 10) || 0;
+      return oa - ob;
+    });
+
+    sorted.forEach((card) => {
+      const topics = (card.getAttribute('data-topic') || '').split(' ');
+      const match = activePubFilter === 'all' || topics.includes(activePubFilter);
+      card.classList.toggle('is-hidden', !match);
+      if (match) visible++;
+      if (pubGrid) pubGrid.appendChild(card);
+    });
+
+    if (pubCountEl) {
+      pubCountEl.textContent = `${visible} / ${pubCards.length}`;
+    }
+  }
 
   pubFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-pub-filter');
+      activePubFilter = btn.getAttribute('data-pub-filter') || 'all';
       pubFilterBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      let visible = 0;
-      pubCards.forEach((card) => {
-        const topics = (card.getAttribute('data-topic') || '').split(' ');
-        const match = filter === 'all' || topics.includes(filter);
-        card.classList.toggle('is-hidden', !match);
-        if (match) visible++;
-      });
-      if (pubCountEl) {
-        pubCountEl.textContent = `Showing ${visible} of ${pubCards.length} papers`;
-      }
+      applyPubFilterAndSort();
     });
   });
+
+  pubSortBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activePubSort = btn.getAttribute('data-pub-sort') || 'year';
+      pubSortBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      applyPubFilterAndSort();
+    });
+  });
+
+  function applyCitationMap(map, sourceLabel, isLive) {
+    let updatedAny = false;
+    pubCards.forEach((card) => {
+      const doi = (card.getAttribute('data-doi') || '').toLowerCase();
+      const entry = map[doi];
+      if (!entry || typeof entry.count !== 'number') return;
+      const current = parseInt(card.getAttribute('data-citations') || '0', 10) || 0;
+      // Preserve higher OpenAlex baseline if Crossref fallback returns a smaller subset
+      const finalCount = sourceLabel === 'Crossref' ? Math.max(current, entry.count) : entry.count;
+      card.setAttribute('data-citations', String(finalCount));
+      const badge = card.querySelector('.pub-cite-badge');
+      if (badge) {
+        formatCiteBadge(badge, finalCount);
+        if (entry.url) badge.href = entry.url;
+      }
+      updatedAny = true;
+    });
+
+    if (updatedAny) {
+      updateCitationStats();
+      if (activePubSort === 'citations') applyPubFilterAndSort();
+    }
+
+    if (pubStatusEl) {
+      pubStatusEl.classList.toggle('is-live', Boolean(isLive));
+      const txt = pubStatusEl.querySelector('.pub-live-text');
+      if (txt) txt.textContent = isLive ? `Live via ${sourceLabel}` : `Synced via ${sourceLabel}`;
+    }
+  }
+
+  async function hydrateLiveCitations() {
+    const dois = pubCards
+      .map((c) => (c.getAttribute('data-doi') || '').trim().toLowerCase())
+      .filter(Boolean);
+    if (!dois.length) return;
+
+    const CACHE_KEY = 'jg-citations-openalex-v1';
+    const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && cached.ts && Date.now() - cached.ts < CACHE_TTL_MS && cached.map) {
+        applyCitationMap(cached.map, cached.source || 'OpenAlex', true);
+        return;
+      }
+    } catch (_) {
+      // Ignore storage errors in private browsing
+    }
+
+    // Primary: OpenAlex single-request batch API (CORS-enabled, no key required)
+    try {
+      const filter = 'doi:' + dois.map((d) => `https://doi.org/${d}`).join('|');
+      const oaUrl = `https://api.openalex.org/works?filter=${encodeURIComponent(filter)}&per-page=25&select=doi,cited_by_count,id`;
+      const res = await fetch(oaUrl, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`OpenAlex ${res.status}`);
+      const json = await res.json();
+      const map = {};
+      (json.results || []).forEach((w) => {
+        const d = (w.doi || '').replace(/^https?:\/\/doi\.org\//i, '').toLowerCase();
+        if (d && typeof w.cited_by_count === 'number') {
+          map[d] = {
+            count: w.cited_by_count,
+            url: w.id ? w.id.replace('https://openalex.org/', 'https://openalex.org/works/') : `https://openalex.org/works/https://doi.org/${d}`
+          };
+        }
+      });
+      if (Object.keys(map).length > 0) {
+        applyCitationMap(map, 'OpenAlex', true);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), source: 'OpenAlex', map }));
+        } catch (_) {}
+        return;
+      }
+    } catch (_) {
+      // Fall through to Crossref batch fallback
+    }
+
+    // Fallback: Crossref single-request batch API
+    try {
+      const crFilter = dois.map((d) => `doi:${d}`).join(',');
+      const crUrl = `https://api.crossref.org/works?filter=${encodeURIComponent(crFilter)}&rows=25&select=DOI,is-referenced-by-count&mailto=john.m.gaspar@gmail.com`;
+      const res = await fetch(crUrl, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`Crossref ${res.status}`);
+      const json = await res.json();
+      const map = {};
+      ((json.message && json.message.items) || []).forEach((it) => {
+        const d = (it.DOI || '').toLowerCase();
+        if (d && typeof it['is-referenced-by-count'] === 'number') {
+          map[d] = { count: it['is-referenced-by-count'] };
+        }
+      });
+      if (Object.keys(map).length > 0) {
+        applyCitationMap(map, 'Crossref', true);
+      }
+    } catch (_) {
+      // Silently keep verified static baseline baked into HTML
+    }
+  }
+
+  updateCitationStats();
+  hydrateLiveCitations();
 
   // Clean Lightbox Modal for Manuscript Preview Images
   const modal = document.getElementById('pub-modal');
@@ -665,7 +832,14 @@
     modalImg.src = trigger.getAttribute('data-img') || '';
     modalImg.alt = trigger.getAttribute('data-title') || 'Publication abstract preview';
     if (modalTitle) modalTitle.textContent = trigger.getAttribute('data-title') || '';
-    if (modalMeta) modalMeta.textContent = trigger.getAttribute('data-meta') || '';
+    const parentCard = trigger.closest('.pub-card');
+    const citeNum = parentCard ? parseInt(parentCard.getAttribute('data-citations') || '0', 10) : 0;
+    const baseMeta = trigger.getAttribute('data-meta') || '';
+    if (modalMeta) {
+      modalMeta.textContent = citeNum > 0
+        ? `${baseMeta} · ${citeNum.toLocaleString()} ${citeNum === 1 ? 'citation' : 'citations'}`
+        : baseMeta;
+    }
     if (modalLink) modalLink.href = trigger.getAttribute('data-href') || '#';
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';

@@ -122,7 +122,7 @@
         </div>
         <div class="impact-stat">
           <span class="impact-stat__value">12 Papers</span>
-          <span class="impact-stat__label">Peer-reviewed neuroscience &amp; AR publications</span>
+          <span class="impact-stat__label"><span id="hero-citations-total">1,027</span>+ citations in neuroscience &amp; AR</span>
         </div>
         <div class="impact-stat">
           <span class="impact-stat__value">115+</span>
@@ -650,19 +650,47 @@
           </header>
 
           <div class="section__content">
+            <!-- Live Citation Impact Summary -->
+            <div class="pub-metrics-bar reveal" aria-label="Citation metrics">
+              <div class="pub-metrics-bar__stats">
+                <div class="pub-metric">
+                  <span class="pub-metric__value" id="pub-total-citations">1,027</span>
+                  <span class="pub-metric__label">Total Citations</span>
+                </div>
+                <div class="pub-metric">
+                  <span class="pub-metric__value" id="pub-h-index">9</span>
+                  <span class="pub-metric__label">h-index</span>
+                </div>
+                <div class="pub-metric">
+                  <span class="pub-metric__value" id="pub-total-papers">12</span>
+                  <span class="pub-metric__label">Publications</span>
+                </div>
+              </div>
+              <div class="pub-live-pill" id="pub-citation-status" title="Citation counts refresh automatically from OpenAlex">
+                <span class="pub-live-dot" aria-hidden="true"></span>
+                <span class="pub-live-text">Synced via OpenAlex</span>
+              </div>
+            </div>
+
             <div class="pub-toolbar">
               <div class="segmented-group" role="group" aria-label="Filter publications by topic">
                 <button class="seg-btn is-active" type="button" data-pub-filter="all" aria-pressed="true">All (12)</button>
                 <button class="seg-btn" type="button" data-pub-filter="ar" aria-pressed="false">AR / XR</button>
                 <button class="seg-btn" type="button" data-pub-filter="attention" aria-pressed="false">Attention &amp; EEG</button>
-                <button class="seg-btn" type="button" data-pub-filter="clinical" aria-pressed="false">Clinical &amp; Methods</button>
+                <button class="seg-btn" type="button" data-pub-filter="clinical" aria-pressed="false">Clinical</button>
               </div>
-              <span class="pub-count" id="pub-count">Showing 12 of 12 papers</span>
+              <div class="pub-toolbar__right">
+                <div class="segmented-group" role="group" aria-label="Sort publications">
+                  <button class="seg-btn is-active" type="button" data-pub-sort="year" aria-pressed="true">Newest</button>
+                  <button class="seg-btn" type="button" data-pub-sort="citations" aria-pressed="false">Most Cited</button>
+                </div>
+                <span class="pub-count" id="pub-count">12 / 12</span>
+              </div>
             </div>
 
-            <div class="pub-grid">
+            <div class="pub-grid" id="pub-grid">
               <!-- 1. Psychonomic Bulletin & Review (2022) -->
-              <article class="pub-card reveal" data-topic="attention">
+              <article class="pub-card reveal" data-topic="attention" data-year="2022" data-order="1" data-doi="10.3758/s13423-022-02165-2" data-citations="12">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/12_thumb.jpg" data-title="Difficulty suppressing visual distraction while dual tasking" data-meta="Psychonomic Bulletin &amp; Review · 2022" data-href="https://link.springer.com/article/10.3758/s13423-022-02165-2" aria-label="Preview abstract for Difficulty suppressing visual distraction while dual tasking">
                   <img class="pub-card__thumb" src="assets/images/portfolio/12_thumb.jpg" alt="Difficulty suppressing visual distraction while dual tasking abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -676,12 +704,13 @@
                   <p class="pub-card__authors">McDonald, <strong>Gaspar</strong>, Lagroix, &amp; Jolicœur</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="https://link.springer.com/article/10.3758/s13423-022-02165-2" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W4293103646" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">12</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 2. Schizophrenia Bulletin (2021) -->
-              <article class="pub-card reveal" data-topic="clinical attention">
+              <article class="pub-card reveal" data-topic="clinical attention" data-year="2021" data-order="2" data-doi="10.1093/schbul/sbaa106" data-citations="9">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/10_thumb.jpg" data-title="Antisaccade deficits in schizophrenia can be driven by attentional relevance of the stimuli" data-meta="Schizophrenia Bulletin · 2021" data-href="https://academic.oup.com/schizophreniabulletin/article/47/2/363/5882170" aria-label="Preview abstract for Antisaccade deficits in schizophrenia">
                   <img class="pub-card__thumb" src="assets/images/portfolio/10_thumb.jpg" alt="Antisaccade deficits in schizophrenia abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -695,12 +724,13 @@
                   <p class="pub-card__authors">Bansal, <strong>Gaspar</strong>, Robinson, Leonard, Hahn, Luck, &amp; Gold</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="https://academic.oup.com/schizophreniabulletin/article/47/2/363/5882170" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W3047948660" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">9</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 3. CABN (2020) -->
-              <article class="pub-card reveal" data-topic="clinical attention">
+              <article class="pub-card reveal" data-topic="clinical attention" data-year="2020" data-order="3" data-doi="10.3758/s13415-019-00762-8" data-citations="4">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/11_thumb.jpg" data-title="Electrophysiological evidence that psychopathic personality traits are associated with atypical response to salient distractors" data-meta="Cognitive, Affective, &amp; Behavioral Neuroscience · 2020" data-href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7112167/" aria-label="Preview abstract for Electrophysiological evidence that psychopathic personality traits">
                   <img class="pub-card__thumb" src="assets/images/portfolio/11_thumb.jpg" alt="Electrophysiological evidence psychopathic traits abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -714,12 +744,13 @@
                   <p class="pub-card__authors">Carolan, <strong>Gaspar</strong>, Kleffner, &amp; Liotti</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7112167/" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2998709239" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">4</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 4. SID Symposium — Google AR (2019) -->
-              <article class="pub-card reveal" data-topic="ar attention">
+              <article class="pub-card reveal" data-topic="ar attention" data-year="2019" data-order="4" data-doi="10.1002/sdtp.12842" data-citations="3">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/9_thumb.jpg" data-title="The effect of larger field-of-view on visual search times for world-locked augmented reality objects" data-meta="SID Symposium Digest (Google AR) · 2019" data-href="https://onlinelibrary.wiley.com/doi/abs/10.1002/sdtp.12842" aria-label="Preview abstract for The effect of larger field-of-view on visual search times for world-locked augmented reality objects">
                   <img class="pub-card__thumb" src="assets/images/portfolio/9_thumb.jpg" alt="Augmented reality field-of-view visual search abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -733,12 +764,13 @@
                   <p class="pub-card__authors"><strong>Gaspar</strong>, Hoffman, Citron, &amp; Odell</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/sdtp.12842" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2947244005" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">3</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 5. Psychological Medicine (2019) -->
-              <article class="pub-card reveal" data-topic="clinical">
+              <article class="pub-card reveal" data-topic="clinical" data-year="2019" data-order="5" data-doi="10.1017/s0033291719000862" data-citations="3">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/8_thumb.jpg" data-title="People with schizophrenia show enhanced cognitive costs of maintaining a single item in working memory" data-meta="Psychological Medicine · 2019" data-href="https://www.cambridge.org/core/journals/psychological-medicine/article/people-with-schizophrenia-show-enhanced-cognitive-costs-of-maintaining-a-single-item-in-working-memory/9F8FB1913FFBDC97431CF226CB2919BF" aria-label="Preview abstract for People with schizophrenia working memory">
                   <img class="pub-card__thumb" src="assets/images/portfolio/8_thumb.jpg" alt="Psychological Medicine working memory paper preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -752,12 +784,13 @@
                   <p class="pub-card__authors">Gold, Bansal, <strong>Gaspar</strong>, Chen, Robinson, Hahn, &amp; Luck</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="https://www.cambridge.org/core/journals/psychological-medicine/article/people-with-schizophrenia-show-enhanced-cognitive-costs-of-maintaining-a-single-item-in-working-memory/9F8FB1913FFBDC97431CF226CB2919BF" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2946784897" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">3</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 6. Visual Cognition (2019) -->
-              <article class="pub-card reveal" data-topic="attention">
+              <article class="pub-card reveal" data-topic="attention" data-year="2019" data-order="6" data-doi="10.1080/13506285.2019.1600090" data-citations="89">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/7_thumb.jpg" data-title="Oculomotor inhibition of salient distractors: Voluntary inhibition cannot override selection history" data-meta="Visual Cognition · 2019" data-href="https://www.tandfonline.com/eprint/rKWnGJItDCKtIEDSIzgW/full?target=10.1080/13506285.2019.1600090" aria-label="Preview abstract for Oculomotor inhibition of salient distractors">
                   <img class="pub-card__thumb" src="assets/images/portfolio/7_thumb.jpg" alt="Visual Cognition oculomotor inhibition abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -771,12 +804,13 @@
                   <p class="pub-card__authors">Gaspelin, <strong>Gaspar</strong>, &amp; Luck</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="https://www.tandfonline.com/eprint/rKWnGJItDCKtIEDSIzgW/full?target=10.1080/13506285.2019.1600090" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2977320018" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">89</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 7. Psychological Science (2018) -->
-              <article class="pub-card reveal" data-topic="attention clinical">
+              <article class="pub-card reveal" data-topic="attention clinical" data-year="2018" data-order="7" data-doi="10.1177/0956797618807166" data-citations="45">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/6_thumb.jpg" data-title="High Level of Trait Anxiety Leads to Salience-Driven Distraction and Compensation" data-meta="Psychological Science · 2018" data-href="http://journals.sagepub.com/eprint/D7AIfqcjvEB2eqzRZQhc/full" aria-label="Preview abstract for High Level of Trait Anxiety">
                   <img class="pub-card__thumb" src="assets/images/portfolio/6_thumb.jpg" alt="Psychological Science trait anxiety abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -790,12 +824,13 @@
                   <p class="pub-card__authors"><strong>Gaspar</strong> &amp; McDonald</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="http://journals.sagepub.com/eprint/D7AIfqcjvEB2eqzRZQhc/full" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2899256379" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">45</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 8. PNAS (2016) -->
-              <article class="pub-card reveal" data-topic="attention">
+              <article class="pub-card reveal" data-topic="attention" data-year="2016" data-order="8" data-doi="10.1073/pnas.1523471113" data-citations="234">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/1_thumb.jpg" data-title="Inability to suppress salient distractors predicts low visual working memory capacity" data-meta="PNAS · 2016" data-href="http://www.pnas.org/content/113/13/3693.full" aria-label="Preview abstract for PNAS distractor suppression paper">
                   <img class="pub-card__thumb" src="assets/images/portfolio/1_thumb.jpg" alt="PNAS visual working memory capacity abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -809,12 +844,13 @@
                   <p class="pub-card__authors"><strong>Gaspar</strong>, Christie, Prime, Jolicœur, &amp; McDonald</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="http://www.pnas.org/content/113/13/3693.full" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2274169245" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">234</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 9. Journal of Neuroscience (2014) -->
-              <article class="pub-card reveal" data-topic="attention">
+              <article class="pub-card reveal" data-topic="attention" data-year="2014" data-order="9" data-doi="10.1523/jneurosci.4161-13.2014" data-citations="363">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/2_thumb.jpg" data-title="Suppression of salient objects prevents distraction in visual search" data-meta="The Journal of Neuroscience · 2014" data-href="http://www.jneurosci.org/content/34/16/5658" aria-label="Preview abstract for Journal of Neuroscience suppression paper">
                   <img class="pub-card__thumb" src="assets/images/portfolio/2_thumb.jpg" alt="Journal of Neuroscience visual search abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -828,12 +864,13 @@
                   <p class="pub-card__authors"><strong>Gaspar</strong> &amp; McDonald</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="http://www.jneurosci.org/content/34/16/5658" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2005105008" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">363</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 10. JEP:HPP (2013) -->
-              <article class="pub-card reveal" data-topic="attention">
+              <article class="pub-card reveal" data-topic="attention" data-year="2013" data-order="10" data-doi="10.1037/a0032251" data-citations="183">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/3_thumb.jpg" data-title="Tracking target and distractor processing in fixed-feature visual search: Evidence from human electrophysiology" data-meta="J. Exp. Psychol.: Human Perception &amp; Performance · 2013" data-href="http://psycnet.apa.org/record/2013-09834-001" aria-label="Preview abstract for JEP:HPP electrophysiology paper">
                   <img class="pub-card__thumb" src="assets/images/portfolio/3_thumb.jpg" alt="JEP HPP visual search electrophysiology abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -847,12 +884,13 @@
                   <p class="pub-card__authors">Jannati, <strong>Gaspar</strong>, &amp; McDonald</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="http://psycnet.apa.org/record/2013-09834-001" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2034266892" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">183</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 11. NeuroImage (2011) -->
-              <article class="pub-card reveal" data-topic="clinical">
+              <article class="pub-card reveal" data-topic="methods" data-year="2011" data-order="11" data-doi="10.1016/j.neuroimage.2011.05.081" data-citations="67">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/4_thumb.jpg" data-title="Application of multi-source minimum variance beamformers for reconstruction of correlated neural activity" data-meta="NeuroImage · 2011" data-href="http://www.sciencedirect.com/science/article/pii/S1053811911006276" aria-label="Preview abstract for NeuroImage beamformers paper">
                   <img class="pub-card__thumb" src="assets/images/portfolio/4_thumb.jpg" alt="NeuroImage multi-source beamformers abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -866,12 +904,13 @@
                   <p class="pub-card__authors">Moiseev, <strong>Gaspar</strong>, Schneider, &amp; Herdman</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="http://www.sciencedirect.com/science/article/pii/S1053811911006276" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2004487362" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">67</span> citations</a>
                   </div>
                 </div>
               </article>
 
               <!-- 12. NeuroReport (2009) -->
-              <article class="pub-card reveal" data-topic="clinical">
+              <article class="pub-card reveal" data-topic="neurobiology" data-year="2009" data-order="12" data-doi="10.1097/wnr.0b013e32832a0a44" data-citations="15">
                 <button class="pub-card__thumb-btn js-pub-preview" type="button" data-img="assets/images/portfolio/5_thumb.jpg" data-title="Sex difference in Foxp2 expression in the rat cerebellum but not in the caudate/putamen" data-meta="NeuroReport · 2009" data-href="http://journals.lww.com/neuroreport/Abstract/2009/04220/Analysis_of_Foxp2_expression_in_the_cerebellum.15.aspx" aria-label="Preview abstract for NeuroReport Foxp2 paper">
                   <img class="pub-card__thumb" src="assets/images/portfolio/5_thumb.jpg" alt="NeuroReport Foxp2 expression abstract preview" loading="lazy">
                   <span class="pub-card__zoom-hint">Preview abstract</span>
@@ -885,6 +924,7 @@
                   <p class="pub-card__authors">Hamson, Csupity, <strong>Gaspar</strong>, &amp; Watson</p>
                   <div class="pub-card__footer">
                     <a class="pub-card__link" href="http://journals.lww.com/neuroreport/Abstract/2009/04220/Analysis_of_Foxp2_expression_in_the_cerebellum.15.aspx" target="_blank" rel="noopener noreferrer">Read article ↗</a>
+                    <a class="pub-cite-badge" href="https://openalex.org/works/W2050271885" target="_blank" rel="noopener noreferrer" title="View citing works on OpenAlex"><span class="js-cite-count">15</span> citations</a>
                   </div>
                 </div>
               </article>
