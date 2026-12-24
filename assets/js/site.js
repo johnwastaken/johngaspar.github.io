@@ -637,6 +637,79 @@
   const pubPapersEl = document.getElementById('pub-total-papers');
   const pubStatusEl = document.getElementById('pub-citation-status');
   const heroCitationsEl = document.getElementById('hero-citations-total');
+  const pubChartBarsEl = document.getElementById('pub-chart-bars');
+  const pubChartAxisEl = document.getElementById('pub-chart-axis');
+  const pubChartReadoutEl = document.getElementById('pub-chart-readout');
+  const pubChartPeakEl = document.getElementById('pub-chart-peak');
+
+  const BASELINE_BY_YEAR = {
+    2012: 6, 2013: 13, 2014: 22, 2015: 20, 2016: 38,
+    2017: 53, 2018: 71, 2019: 94, 2020: 79, 2021: 120,
+    2022: 117, 2023: 90, 2024: 111, 2025: 109, 2026: 79
+  };
+
+  function renderCitationChart(byYearObj) {
+    if (!pubChartBarsEl || !byYearObj) return;
+    const years = Object.keys(byYearObj)
+      .map(Number)
+      .filter((y) => !Number.isNaN(y) && byYearObj[y] >= 0)
+      .sort((a, b) => a - b);
+    if (!years.length) return;
+
+    const minY = years[0];
+    const maxY = years[years.length - 1];
+    const series = [];
+    let peakCount = 0;
+    let peakYear = maxY;
+
+    for (let y = minY; y <= maxY; y++) {
+      const c = Number(byYearObj[y] || 0);
+      series.push({ year: y, count: c });
+      if (c >= peakCount) {
+        peakCount = c;
+        peakYear = y;
+      }
+    }
+
+    const maxVal = Math.max(peakCount, 1);
+    pubChartBarsEl.innerHTML = series
+      .map((pt) => {
+        const pct = Math.max(6, Math.round((pt.count / maxVal) * 100));
+        const isPeak = pt.year === peakYear ? ' is-peak' : '';
+        const label = `${pt.year}: ${pt.count.toLocaleString()} ${pt.count === 1 ? 'citation' : 'citations'}`;
+        return `<button class="pub-bar-col${isPeak}" type="button" data-year="${pt.year}" data-count="${pt.count}" aria-label="${label}" title="${label}"><span class="pub-bar-fill" style="height:${pct}%"></span></button>`;
+      })
+      .join('');
+
+    if (pubChartPeakEl) {
+      pubChartPeakEl.textContent = `Peak: ${peakCount.toLocaleString()} (${peakYear})`;
+    }
+    if (pubChartAxisEl) {
+      const midY = Math.round((minY + maxY) / 2);
+      pubChartAxisEl.innerHTML = `<span>${minY}</span><span>${midY}</span><span>${maxY}</span>`;
+    }
+
+    const resetReadout = () => {
+      if (pubChartReadoutEl) {
+        pubChartReadoutEl.textContent = 'Citations / year';
+        pubChartReadoutEl.classList.remove('is-active');
+      }
+    };
+
+    pubChartBarsEl.querySelectorAll('.pub-bar-col').forEach((col) => {
+      const show = () => {
+        if (!pubChartReadoutEl) return;
+        const y = col.getAttribute('data-year');
+        const c = parseInt(col.getAttribute('data-count') || '0', 10);
+        pubChartReadoutEl.textContent = `${y} · ${c.toLocaleString()} ${c === 1 ? 'citation' : 'citations'}`;
+        pubChartReadoutEl.classList.add('is-active');
+      };
+      col.addEventListener('mouseenter', show);
+      col.addEventListener('focus', show);
+      col.addEventListener('mouseleave', resetReadout);
+      col.addEventListener('blur', resetReadout);
+    });
+  }
 
   let activePubFilter = 'all';
   let activePubSort = 'year';
@@ -753,13 +826,14 @@
       .filter(Boolean);
     if (!dois.length) return;
 
-    const CACHE_KEY = 'jg-citations-openalex-v1';
+    const CACHE_KEY = 'jg-citations-openalex-v2';
     const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 
     try {
       const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
       if (cached && cached.ts && Date.now() - cached.ts < CACHE_TTL_MS && cached.map) {
         applyCitationMap(cached.map, cached.source || 'OpenAlex', true);
+        if (cached.byYear) renderCitationChart(cached.byYear);
         return;
       }
     } catch (_) {
@@ -769,11 +843,12 @@
     // Primary: OpenAlex single-request batch API (CORS-enabled, no key required)
     try {
       const filter = 'doi:' + dois.map((d) => `https://doi.org/${d}`).join('|');
-      const oaUrl = `https://api.openalex.org/works?filter=${encodeURIComponent(filter)}&per-page=25&select=doi,cited_by_count,id`;
+      const oaUrl = `https://api.openalex.org/works?filter=${encodeURIComponent(filter)}&per-page=25&select=doi,cited_by_count,id,counts_by_year`;
       const res = await fetch(oaUrl, { headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(`OpenAlex ${res.status}`);
       const json = await res.json();
       const map = {};
+      const byYear = {};
       (json.results || []).forEach((w) => {
         const d = (w.doi || '').replace(/^https?:\/\/doi\.org\//i, '').toLowerCase();
         if (d && typeof w.cited_by_count === 'number') {
@@ -782,11 +857,17 @@
             url: w.id ? w.id.replace('https://openalex.org/', 'https://openalex.org/works/') : `https://openalex.org/works/https://doi.org/${d}`
           };
         }
+        (w.counts_by_year || []).forEach((row) => {
+          if (row && typeof row.year === 'number' && typeof row.cited_by_count === 'number') {
+            byYear[row.year] = (byYear[row.year] || 0) + row.cited_by_count;
+          }
+        });
       });
       if (Object.keys(map).length > 0) {
         applyCitationMap(map, 'OpenAlex', true);
+        if (Object.keys(byYear).length > 0) renderCitationChart(byYear);
         try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), source: 'OpenAlex', map }));
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), source: 'OpenAlex', map, byYear }));
         } catch (_) {}
         return;
       }
@@ -817,6 +898,7 @@
   }
 
   updateCitationStats();
+  renderCitationChart(BASELINE_BY_YEAR);
   hydrateLiveCitations();
 
   // Clean Lightbox Modal for Manuscript Preview Images

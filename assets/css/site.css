@@ -1486,17 +1486,23 @@ button {
 
 /* ---------- Publications ---------- */
 .pub-metrics-bar {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 22px;
+  gap: 24px;
+  padding: 18px 22px;
   margin-bottom: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+}
+
+.pub-metrics-bar__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .pub-metrics-bar__stats {
@@ -1514,7 +1520,7 @@ button {
 
 .pub-metric__value {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   font-weight: 800;
   color: var(--text-primary);
   line-height: 1.1;
@@ -1533,12 +1539,12 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 11px;
+  padding: 4px 10px;
   border-radius: var(--radius-full);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.71rem;
+  font-size: 0.69rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -1554,6 +1560,105 @@ button {
 .pub-live-pill.is-live .pub-live-dot {
   background: #22c55e;
   box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+
+/* Citations-by-Year Mini Bar Chart */
+.pub-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 22px;
+  border-left: 1px solid var(--border);
+}
+
+.pub-chart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  min-height: 18px;
+}
+
+.pub-chart__label {
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: color 140ms ease;
+}
+
+.pub-chart__label.is-active {
+  color: var(--accent-text);
+}
+
+.pub-chart__peak {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 54px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pub-bar-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.pub-bar-fill {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 100%);
+  opacity: 0.68;
+  transition: height 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.pub-bar-col:hover .pub-bar-fill,
+.pub-bar-col:focus-visible .pub-bar-fill,
+.pub-bar-col.is-peak .pub-bar-fill {
+  opacity: 1;
+}
+
+.pub-bar-col:hover .pub-bar-fill,
+.pub-bar-col:focus-visible .pub-bar-fill {
+  box-shadow: 0 0 10px rgba(248, 187, 16, 0.45);
+  transform: scaleY(1.04);
+  transform-origin: bottom;
+}
+
+.pub-chart__axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .pub-metrics-bar {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pub-chart {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
 }
 
 .pub-toolbar {
