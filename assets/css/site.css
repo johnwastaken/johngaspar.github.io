@@ -1372,6 +1372,14 @@ button {
   align-items: start;
 }
 
+.timeline-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
 .timeline-card__period {
   display: inline-block;
   font-family: var(--font-mono);
@@ -1382,6 +1390,37 @@ button {
   padding: 3px 9px;
   border-radius: var(--radius-full);
   margin-bottom: 10px;
+}
+
+.timeline-card__top .timeline-card__period {
+  margin-bottom: 0;
+}
+
+.timeline-card__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.timeline-card__logo img,
+.timeline-card__logo-svg {
+  display: block;
+}
+
+.timeline-card__logo--ucdavis {
+  padding: 0 8px;
+  color: #022851;
+}
+
+[data-theme="dark"] .timeline-card__logo--ucdavis {
+  color: #ffbf00;
 }
 
 .timeline-card__org {
