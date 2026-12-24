@@ -589,7 +589,6 @@
   const pixelBlueprintEl = document.getElementById('pixel-blueprint');
   const pixelCaptionEl = document.getElementById('pixel-caption');
   const pixelGenTitleEl = document.getElementById('pixel-gen-title');
-  const pixelGenYearsEl = document.getElementById('pixel-gen-years');
   const pixelGenSummaryEl = document.getElementById('pixel-gen-summary');
   const pixelDeviceChipsEl = document.getElementById('pixel-device-chips');
   const pixelTriggers = Array.from(document.querySelectorAll('[data-pixel-gen]'));
@@ -601,7 +600,6 @@
     }
     if (pixelCaptionEl) pixelCaptionEl.textContent = data.caption;
     if (pixelGenTitleEl) pixelGenTitleEl.textContent = data.title;
-    if (pixelGenYearsEl) pixelGenYearsEl.textContent = data.years;
     if (pixelGenSummaryEl) pixelGenSummaryEl.textContent = data.summary;
     if (pixelDeviceChipsEl) {
       pixelDeviceChipsEl.innerHTML = data.devices
